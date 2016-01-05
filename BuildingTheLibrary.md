@@ -101,8 +101,8 @@ into your project's window.
 
 Then add the library's source folders to the Header Search Paths entry of your
 project's build settings: `Source`, `Source/Objects`, `Source/Utilities`,
-`Source/HTTPFetcher`, `Source/OAuth2`, `Source/OAuth2/Touch` (or
-`Source/OAuth2/Mac`).
+`Deps/gtm-session-fetcher/Source`, `Deps/gtm-oauth2/Source`,
+`Deps/gtm-oauth2/Source/Touch` (or `Deps/gtm-oauth2/Source/Mac`).
 
 Also add to your project the sources files for the services needed by your
 application, such as Calendar or Books. From the generated files folder, drag
