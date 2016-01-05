@@ -59,8 +59,9 @@ systems earlier than iOS 5 and Mac OS X 10.7, the library uses the
 [SBJSON](http://code.google.com/p/json-framework/) library for JSON parsing and
 generation.
 
-All external libraries needed are checked out automatically with the main API
-library using Subversion's externals facility.
+All external libraries needed as listed as git submodules (in the Deps directory).
+You can get the code and dependencies via a recursive clone: `git clone --recursive https://github.com/google/google-api-objectivec-client`.
+
 
 ### Authentication and Authorization ###
 
