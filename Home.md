@@ -53,7 +53,7 @@ The Google APIs Library for Objective-C uses the prefix `GTL`.
 
 The library incorporates other Google libraries with the `GTM` prefix. Those
 provide http handling
-([gtm-http-fetcher](https://github.com/google/gtm-http-fetcher)) and OAuth 2
+([gtm-session-fetcher](https://github.com/google/gtm-session-fetcher)) and OAuth 2
 authentication ([gtm-oauth2](https://github.com/google/gtm-oauth2)).  For
 systems earlier than iOS 5 and Mac OS X 10.7, the library uses the
 [SBJSON](http://code.google.com/p/json-framework/) library for JSON parsing and
@@ -249,7 +249,7 @@ ticket is no longer useful and may be released. To cancel a query in progress,
 call `[ticket cancelTicket]`.
 
 The query being executed by a ticket is available as `ticket.executingQuery`.
-The `GTMHTTPFetcher` object used to execute the query is accessible as
+The `GTMSessionFetcher` object used to execute the query is accessible as
 `ticket.objectFetcher`.
 
 ### Result Pages ###
@@ -413,7 +413,7 @@ Uploads can be cancelled with the ticket's `cancelTicket` method.
 
 ### Downloading Files ###
 
-The library includes `GTMHTTPFetcher`, a class that supports convenient http
+The library includes `GTMSessionFetcher`, a class that supports convenient http
 downloading and uploading.
 
 Download of any individual user’s data from Google services requires that the
@@ -422,7 +422,7 @@ request be authorized.
 ```Objective-C
 // Fetchers can be created from an NSURLRequest, an NSURL, or an NSString.
 NSString *urlString = [NSURL URLWithString:@"http://example.com/file.bin"];
-GTMHTTPFetcher *fetcher = [GTMHTTPFetcher fetcherWithURLString:urlString];
+GTMSessionFetcher *fetcher = [GTMSessionFetcher fetcherWithURLString:urlString];
 
 // For downloads requiring authorization, set the authorizer.
 fetcher.authorizer = self.authorizer;
@@ -756,7 +756,7 @@ to be retained, without an explicit key.
 
 ### Automatic Retry ###
 
-GTL service classes and the `GTMHTTPFetcher` class provide a mechanism for
+GTL service classes and the `GTMSessionFetcher` class provide a mechanism for
 automatic retry of a few common network and server errors, with appropriate
 increasing delays between each attempt.  You can turn on the automatic retry
 support for a GTL service by setting the `retryEnabled` property.
@@ -834,20 +834,20 @@ the framework can save copies of the server traffic, including http headers, to
 files in a local directory.  Your application should call
 
 ```Objective-C
-[GTMHTTPFetcher setLoggingEnabled:YES]
+[GTMSessionFetcher setLoggingEnabled:YES]
 ```
 
 to turn on logging.  The project building the fetcher class must also include
-`GTMHTTPFetcherLogging.h` and `.m`.
+`GTMSessionFetcherLogging.h` and `.m`.
 
-Normally, logs are written to the directory GTMHTTPDebugLogs in the logs
+Normally, logs are written to the directory GTMSessionDebugLogs in the logs
 directory. The logs directory is in the current user's Desktop folder for Mac
 applications. In the iPhone simulator, the default logs location is the user's
 home directory. On the iPhone device, the default location is the application's
 documents folder on the device.
 
 To locate the folder with the Mac Finder, search for the file name
-GTMHTTPDebugLogs with the search option "System files are included".
+GTMSessionDebugLogs with the search option "System files are included".
 
 The path to the logs folder can be specified with the `+setLoggingDirectory:`
 method.
