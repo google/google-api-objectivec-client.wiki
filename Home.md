@@ -54,12 +54,9 @@ The Google APIs Library for Objective-C uses the prefix `GTL`.
 The library incorporates other Google libraries with the `GTM` prefix. Those
 provide http handling
 ([gtm-session-fetcher](https://github.com/google/gtm-session-fetcher)) and OAuth 2
-authentication ([gtm-oauth2](https://github.com/google/gtm-oauth2)).  For
-systems earlier than iOS 5 and Mac OS X 10.7, the library uses the
-[SBJSON](http://code.google.com/p/json-framework/) library for JSON parsing and
-generation.
+authentication ([gtm-oauth2](https://github.com/google/gtm-oauth2)).
 
-All external libraries needed as listed as git submodules (in the Deps directory).
+All external libraries needed as listed as git submodules (in the `Deps` directory).
 You can get the code and dependencies via a recursive clone: `git clone --recursive https://github.com/google/google-api-objectivec-client`.
 
 
