@@ -857,7 +857,7 @@ For each executed query, when logging is enabled, the http log is also available
 as the property `ticket.objectFetcher.log`
 
 **_iOS Note:_** Logging support is stripped out in non-DEBUG builds by default.
-This can be overridden by explicitly setting `STRIP\_GTM\_FETCH\_LOGGING=0` for
+This can be overridden by explicitly setting `STRIP_GTM_FETCH_LOGGING=0` for
 the project.
 
 **_Tip:_** Providing a convenient way for your users to enable logging is often
