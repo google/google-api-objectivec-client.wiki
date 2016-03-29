@@ -1,9 +1,12 @@
 
 # Adding the Google APIs Objective-C Client Library to a Project #
 
-The Google APIs Objective-C Client Library's core classes are provided as a
-built framework, suitable for inclusion in a Mac application bundle's Frameworks
-folder, and as a static library for iOS applications.
+The Google APIs Objective-C Client Library includes core classes needed for any
+service and then service-specific classes, such as for Calendar and Drive, are
+provided in separate folders.
+
+The core classes are provided as a built framework, suitable for inclusion in an
+application bundle's Frameworks folder.
 
 Alternatively, all of the library's sources may also be compiled directly into a
 Mac or an iOS application.
@@ -14,47 +17,16 @@ core classes, so the needed service classes should should be dragged into the
 application project.
 
 **Use one of the following three approaches** to add the library to your
-project. Do not attempt to build and link the framework target for iOS
-applications.
+project.
 
-## Linking to the iOS Static Library ##
+## CocoaPods ###
 
-The library project includes a target for building a static library for iOS
-apps. The static library target should be dragged into your application
-project's Build Phases "Link Binary with Libraries" list.
+If you are using CocoaPods, just use the pod provided, `GoogleAPIClient `. The
+`Core` subspec includes the common parts of the library; and there is a subspec
+for each service provided. Depend on the service supspec(s) needed and
+everything else should come along.
 
-The static library target also creates a folder with the library's headers to
-drag into your target's sources. The headers folder is created in the build
-products directory. To find build products directory, in Xcode 4's Locations
-preferences pane, click the arrow for Derived Data.
-
-**_Tip:_** Use an Xcode 4 workspace for your application to keep library project
-sources available.
-
-Next, add the
-[ObjC link option](http://developer.apple.com/library/mac/#qa/qa1490/_index.html)
-to the application target's build settings, along with the all\_load flag:
-
-> Other Linker Flags: `-ObjC -all_load`
-
-Also drag the folder with the class files for the services needed by your
-application, such as Calendar or Books, directly into your project. From the
-generated files folder, include in your project either the individual class .m
-files for the service **or** the service's `_Sources.m` file, but _not both_.
-
-Application classes using the library should include the header for each
-specific service, such as
-
-```Objective-C
-#import "GTLCalendar.h"
-```
-
-**_Note:_** To support the OAuth 2 sign-in classes in the library, your
-application will need to link to `Security.framework` and
-`SystemConfiguration.framework`, as well as include the OAuth 2 controller's
-`xib`.
-
-## Linking to the Mac OS X Framework ##
+## Linking to the Framework (iOS or OS X) ##
 
 To add the framework to an Xcode project, drag `GTL.framework` to the project's
 Linked Frameworks source group, then drag the GTL framework from the  Linked
@@ -77,7 +49,7 @@ specific service, such as
 ```
 
 To facilitate debugging, you may choose to include the GTL.xcodeproj project
-file either in an Xcode 4 workspace for your application or directly in your
+file either in an Xcode workspace for your application or directly in your
 application project as a cross-project reference.  The example applications show
 how to include a reference to the GTL framework project file in an Xcode
 project.
@@ -139,7 +111,7 @@ application will need to link to `Security.framework` and
 When the library source files are compiled directly into a project that has ARC
 enabled, then ARC must be disabled specifically for the library source files.
 
-**To disable ARC for source files in Xcode 5**, select the project and the
+**To disable ARC for source files in Xcode**, select the project and the
 target in Xcode. Under the target "Build Phases" tab, expand the Compile Sources
 build phase, select the library source files in the left column (Name), then
 press Enter to open an edit field, and enter `-fno-objc-arc` into the right
