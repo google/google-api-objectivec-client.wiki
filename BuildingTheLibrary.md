@@ -24,7 +24,9 @@ project.
 If you are using CocoaPods, just use the pod provided, `GoogleAPIClient `. The
 `Core` subspec includes the common parts of the library; and there is a subspec
 for each service provided. Depend on the service supspec(s) needed and
-everything else should come along.
+everything else should come along. See the
+[podspec file](https://github.com/google/google-api-objectivec-client/blob/master/GoogleAPIClient.podspec)
+for the subspec names.
 
 ## Linking to the Framework (iOS or OS X) ##
 
