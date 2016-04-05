@@ -34,10 +34,11 @@ user interface support apart from authentication, so use of the library APIs is
 the same for Mac and iOS applications.
 
 In order to use the example applications that require authentication, you must
-create **client ID** and **client secret** strings for an **installed
+create **client ID** string for an **installed
 application** (not a web application) type **other** (not iOS) using the
 [API Console](https://console.developers.google.com/), as explained in the
 [OAuth 2 controller documentation](https://github.com/google/gtm-oauth2/wiki).
+The **client secret** can be blank/nil.
 
 Google APIs which do not require authentication may require an **API key**, also
 obtained from the [API Console](https://console.developers.google.com/).
