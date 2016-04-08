@@ -1,3 +1,16 @@
+If you need to build the generator, the simplest way is to directly pull the code:
+
+```shell
+$ git clone https://github.com/google/google-api-objectivec-client.git
+$ cd google-api-objectivec-client/Source/Tools/ServiceGenerator/
+$ xcodebuild -project ServiceGenerator.xcodeproj -alltargets -configuration Release build
+```
+
+With Xcode's default preferences, that will create a `build` directory next to the project file; and you will find the built generate as `build/Release/ServiceGenerator`.
+
+*NOTE:* Some of the public Google APIs have moved to only supporting REST (and not JSON-RPC which this project depends on).  If you get errors trying to generate for the api, this could be why.
+
+For information on the options, invoke the generator with `--help`:
 
 ```Shell
 $ ServiceGenerator --help
