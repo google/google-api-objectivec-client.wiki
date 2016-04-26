@@ -58,7 +58,7 @@ provide http handling
 authentication ([gtm-oauth2](https://github.com/google/gtm-oauth2)).
 
 All external libraries needed as listed as git submodules (in the `Deps` directory).
-You can get the code and dependencies via a recursive clone: `git clone --recursive https://github.com/google/google-api-objectivec-client`.
+You can get the code and dependencies via a recursive clone: `git clone --recursive https://github.com/google/google-api-objectivec-client.git`.
 
 
 ### Authentication and Authorization ###
