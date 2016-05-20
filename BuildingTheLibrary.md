@@ -21,12 +21,18 @@ project.
 
 ## CocoaPods ###
 
-If you are using CocoaPods, just use the pod provided, `GoogleAPIClient `. The
+If you are using CocoaPods, just use the pod provided, `GoogleAPIClient`. The
 `Core` subspec includes the common parts of the library; and there is a subspec
 for each service provided. Depend on the service supspec(s) needed and
 everything else should come along. See the
 [podspec file](https://github.com/google/google-api-objectivec-client/blob/master/GoogleAPIClient.podspec)
 for the subspec names.
+
+The `GoogleAPIClient` podspec does _not_ include a dependency on any authentication
+support, if you plan on using an api that also needs authentication, you'll either
+want to depend on `GTMOAuth2` also, or you can use something else like the
+[Google Sign-In SDK](https://developers.google.com/identity/sign-in/ios/); see
+their site for full information this.
 
 ## Linking to the Framework (iOS or OS X) ##
 
@@ -41,7 +47,7 @@ application, such as Calendar or Books, directly into your project.
 For both debug and release builds of your application, add this define to your
 project file:
 
-> `-DGTL\_BUILT\_AS\_FRAMEWORK=1`
+> `-DGTL_BUILT_AS_FRAMEWORK=1`
 
 Application classes using the library should include the header for each
 specific service, such as
