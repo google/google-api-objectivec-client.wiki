@@ -30,7 +30,8 @@ for the subspec names.
 
 The `GoogleAPIClient` podspec does _not_ include a dependency on any authentication
 support, if you plan on using an api that also needs authentication, you'll either
-want to depend on `GTMOAuth2` also, or you can use something else like the
+want to use [GTM OAuth2](https://github.com/google/gtm-oauth2) by depending on
+`GTMOAuth2` also, or you can use something else like the
 [Google Sign-In SDK](https://developers.google.com/identity/sign-in/ios/); see
 their site for full information this.
 
