@@ -1,5 +1,14 @@
-
 # Introduction to the Google APIs Client Library for Objective-C #
+
+---
+
+> **NOTE:** This library has been replaced by
+> [Google APIs Client Library for Objective-C For REST](https://github.com/google/google-api-objectivec-client-for-rest).
+> New applications should use that instead; existing application should be
+> updated as soon as possible as the Google servers will eventually stop
+> accepting JSON-RPC requests.
+
+---
 
 Google APIs allow client software to access and manipulate data hosted by Google
 services.
