@@ -1,5 +1,14 @@
-
 # Adding the Google APIs Objective-C Client Library to a Project #
+
+---
+
+> **NOTE:** This library has been replaced by
+> [Google APIs Client Library for Objective-C For REST](https://github.com/google/google-api-objectivec-client-for-rest).
+> New applications should use that instead; existing application should be
+> updated as soon as possible as the Google servers will eventually stop
+> accepting JSON-RPC requests.
+
+---
 
 The Google APIs Objective-C Client Library includes core classes needed for any
 service and then service-specific classes, such as for Calendar and Drive, are
