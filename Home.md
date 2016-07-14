@@ -470,6 +470,13 @@ the collection, use this request:
 query.fields = @"items(id,author/email,kind),kind,nextPageToken";
 ```
 
+_Note:_ The above is just an example, the exact value you need will depend on
+the api/method you are using and what fields you want included in the reply.
+`GTLObject` provides a
+[`fieldsDescription`](https://github.com/google/google-api-objectivec-client/blob/259b4d69d22eaa0d7959b4e38f9aa2101e1d0603/Source/Objects/GTLObject.h#L100-105)
+method which returns a string describing all of the fields in an object.  The string may
+be useful as a starting point when making a query to request specific fields.
+
 The library may use the `kind` fields of responses to choose the proper object
 classes, so requests for partial responses should _always_ include the `kind`
 fields for both items and collections, as shown above. Otherwise, the library
@@ -484,10 +491,6 @@ of paging field is returned with collection responses.
 Refer to the
 [documentation](http://code.google.com/apis/calendar/v3/performance.html#partial)
 for details on the fields parameter.
-
-`GTLObject` provides a `fieldsDescription` method which returns a string
-describing all of the fields in an object.  The string may be useful as a
-starting point when making a query to request specific fields.
 
 ### Partial Updates ###
 
